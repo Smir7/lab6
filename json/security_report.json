@@ -1,0 +1,14 @@
+{
+  "audit_date": "2025-12-14T16:37:21.499697",
+  "findings": {
+    "vulnerable_containers": 0,
+    "privileged_containers": 0,
+    "root_containers": 0,
+    "secrets_exposed": 0
+  },
+  "recommendations": [
+    "Remove privileged mode",
+    "Use non-root users",
+    "Secure secrets management"
+  ]
+}

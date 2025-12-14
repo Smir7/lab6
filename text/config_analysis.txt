@@ -1,0 +1,7 @@
+=== Анализ конфигураций ===
+docker-compose.yml:
+27:      DB_PASSWORD: insecure123
+40:      POSTGRES_PASSWORD: insecure123
+
+vulnerable-app.yml:
+Не найдено
