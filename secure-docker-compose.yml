@@ -1,0 +1,70 @@
+version: '3.8'
+
+services:
+web:
+image: nginx:alpine
+container_name: secure-web
+ports:
+- "8080:80"
+user: "nginx"
+read_only: true
+security_opt:
+- no-new-privileges:true
+cap_drop:
+- ALL
+cap_add:
+- NET_BIND_SERVICE
+networks:
+- secure-network
+restart: unless-stopped
+
+app:
+image: node:18-alpine
+container_name: secure-app
+user: "node"
+working_dir: /app
+read_only: true
+security_opt:
+- no-new-privileges:true
+cap_drop:
+- ALL
+environment:
+NODE_ENV: production
+secrets:
+- db_password
+networks:
+- secure-network
+restart: unless-stopped
+
+postgres:
+image: postgres:15-alpine
+container_name: secure-db
+user: "postgres"
+read_only: true
+security_opt:
+- no-new-privileges:true
+cap_drop:
+- ALL
+environment:
+POSTGRES_DB: appdb
+POSTGRES_USER: appuser
+secrets:
+- postgres_password
+volumes:
+- postgres_data:/var/lib/postgresql/data
+networks:
+- secure-network
+restart: unless-stopped
+
+networks:
+secure-network:
+driver: bridge
+
+volumes:
+postgres_data:
+
+secrets:
+db_password:
+external: true
+postgres_password:
+external: true
